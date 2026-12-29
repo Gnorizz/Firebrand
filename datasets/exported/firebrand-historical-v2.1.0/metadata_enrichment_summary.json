@@ -1,0 +1,15 @@
+{
+  "generatedAt": "2026-12-29T12:12:44.834Z",
+  "totalGamesInspected": 4190,
+  "totalEnrichmentRecords": 572,
+  "recoveredTimeControls": 112,
+  "recoveredTimeControlsWithTruncationCaveat": 2,
+  "verifiedFideIdPairs": 572,
+  "verifiedTitlesGames": 572,
+  "gamesMissingEloBefore": 3209,
+  "gamesMissingEloAfter": 3209,
+  "gamesMissingTimeControlBefore": 3321,
+  "gamesMissingTimeControlAfter": 3209,
+  "rejectedSnapshotRatingsCount": 14,
+  "rejectedSnapshotRatingsPolicy": "Static player-table ratings without match-date provenance are never substituted for per-game WhiteElo/BlackElo."
+}

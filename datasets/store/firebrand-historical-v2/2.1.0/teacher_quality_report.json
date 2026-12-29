@@ -1,0 +1,26 @@
+{
+  "statusCounts": {
+    "accepted": 13016,
+    "excluded_low_depth": 0,
+    "excluded_low_nodes": 0,
+    "excluded_stale_age": 0,
+    "excluded_mate_policy": 0,
+    "excluded_extreme_score": 0,
+    "excluded_incomplete_pv": 0,
+    "rejected_invalid_pv": 0,
+    "rejected_invalid_evaluation": 0,
+    "flagged_conflicting_teacher": 25,
+    "flagged_duplicate_evaluation": 79
+  },
+  "totalRecords": 13120,
+  "validTotal": 13120,
+  "failedTotal": 0,
+  "uniquePositionsWithValidEval": 12811,
+  "uniqueCanonicalPositionsEvaluated": 12718,
+  "depthHistogram": {
+    "10": 12000,
+    "14": 1000,
+    "18": 120
+  },
+  "mateEvaluations": 182
+}

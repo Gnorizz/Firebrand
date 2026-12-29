@@ -1,0 +1,18 @@
+{
+  "inputGames": 4190,
+  "canonicalGameGroups": 4059,
+  "duplicateGamesCollapsed": 131,
+  "classificationCounts": {
+    "unique": 4059,
+    "exact_pgn_duplicate": 52,
+    "identical_moves_different_metadata": 73,
+    "identical_moves_reversed_players": 0,
+    "near_duplicate_similar_game": 6
+  },
+  "crossSourceDuplicates": 126,
+  "inputPositions": 83698,
+  "canonicalPositions": 70525,
+  "intraGameRepeatPositions": 0,
+  "crossGameRepeatedPositions": 3833,
+  "transpositionPositions": 766
+}

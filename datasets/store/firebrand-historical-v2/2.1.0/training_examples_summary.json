@@ -1,0 +1,31 @@
+{
+  "totalIsolatedPositions": 81185,
+  "eligibleCp": 18359,
+  "eligibleMateExcludedFromCp": 183,
+  "excludedMissingTeacher": 62643,
+  "excludedInvalidTeacher": 0,
+  "excludedConflictingTeacher": 0,
+  "excludedNonExactBound": 0,
+  "bySplitEligibleCp": {
+    "train": 15858,
+    "validation": 1253,
+    "test": 1248
+  },
+  "byPhaseEligibleCp": {
+    "opening": 7114,
+    "middlegame": 4888,
+    "endgame": 4050,
+    "transitional_uncertain": 2307
+  },
+  "byEraEligibleCp": {
+    "pre_1950": 7672,
+    "era_1950_1989": 3374,
+    "era_1990_2009": 1367,
+    "era_2010_plus": 5946
+  },
+  "byDepthEligibleCp": {
+    "10": 17141,
+    "14": 991,
+    "18": 227
+  }
+}

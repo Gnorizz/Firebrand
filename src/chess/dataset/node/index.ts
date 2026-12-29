@@ -6,6 +6,7 @@
  */
 
 export * from './zstdCliAdapter';
+export * from './nodeZlibZstdAdapter';
 export * from './cliIngest';
 export * from './uciProcessAdapter';
 export * from './fileDatasetStore';

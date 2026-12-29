@@ -1,0 +1,121 @@
+{
+  "verdict": "ready_with_caveats",
+  "blockers": [],
+  "warnings": [
+    {
+      "id": "player_tournament_overlap",
+      "category": "integrity_and_leakage",
+      "status": "warning",
+      "observed": "sharedPlayers=382, sharedTournaments=158",
+      "threshold": "0 for strict entity-level independence",
+      "detail": "Position-level isolation does not eliminate player or tournament style overlap across splits."
+    },
+    {
+      "id": "teacher_conflicts",
+      "category": "teacher_labels",
+      "status": "warning",
+      "observed": "conflicting=25",
+      "threshold": "0 unresolved conflicts",
+      "detail": "Cross-depth/conflicting evaluations are preserved for audit."
+    },
+    {
+      "id": "teacher_duplicates",
+      "category": "teacher_labels",
+      "status": "warning",
+      "observed": "duplicateCanonicalRecords=79",
+      "threshold": "tracked & deduplicated at training export time",
+      "detail": "Repeated/cross-depth evaluations on identical canonical FEN keys are preserved as raw evidence and collapsed to one training label per canonical position."
+    },
+    {
+      "id": "metadata_completeness",
+      "category": "metadata",
+      "status": "warning",
+      "observed": "missingWhiteElo=76.6%, missingTimeControl=79.3%",
+      "threshold": "<=20% missing Elo",
+      "detail": "Expected for pre-1970 historical games before FIDE Elo existed; preserved honestly without fabrication."
+    }
+  ],
+  "passedChecks": [
+    {
+      "id": "canonical_position_leakage",
+      "category": "integrity_and_leakage",
+      "status": "pass",
+      "observed": "crossing=0, strictIsolation=true",
+      "threshold": "crossing=0 and strictIsolation=true",
+      "detail": "Canonical 4-field FEN positions must not cross train/validation/test splits."
+    },
+    {
+      "id": "game_lineage_leakage",
+      "category": "integrity_and_leakage",
+      "status": "pass",
+      "observed": "sharedGameLineage=0",
+      "threshold": "0",
+      "detail": "Canonical game groups must stay strictly within one split."
+    },
+    {
+      "id": "licence_verification",
+      "category": "licensing_and_provenance",
+      "status": "pass",
+      "observed": "unverified=0/15",
+      "threshold": "0 unverified sources",
+      "detail": "All corpus sources must carry verified SPDX licensing metadata."
+    },
+    {
+      "id": "provenance_checksums",
+      "category": "licensing_and_provenance",
+      "status": "pass",
+      "observed": "missingSha256=0/15",
+      "threshold": "0 missing SHA-256 hashes",
+      "detail": "Every raw source file must record an immutable SHA-256 digest."
+    },
+    {
+      "id": "teacher_label_coverage",
+      "category": "teacher_labels",
+      "status": "pass",
+      "observed": "eligibleCp=18359 (22.61% of isolated positions)",
+      "threshold": ">=5000 eligible cp examples and >=10.0% coverage",
+      "detail": "Minimum teacher-labelled centipawn coverage required before beginning preliminary handcrafted Texel tuning."
+    },
+    {
+      "id": "teacher_invalid_pvs",
+      "category": "teacher_labels",
+      "status": "pass",
+      "observed": "invalidOrEmptyPv=0",
+      "threshold": "0 invalid PVs",
+      "detail": "All accepted teacher evaluations must pass FirebrandCore PV legality verification."
+    },
+    {
+      "id": "evaluation_depth_distribution",
+      "category": "teacher_labels",
+      "status": "pass",
+      "observed": "{\"10\":12000,\"14\":1000,\"18\":120}",
+      "threshold": "includes depth >=14 sample for cross-depth stability validation",
+      "detail": "Preliminary d10 labels should be paired with deeper d14+/d18 stability checks."
+    },
+    {
+      "id": "historical_era_balance",
+      "category": "coverage_and_balance",
+      "status": "pass",
+      "observed": "maxEraShare=59.5% (pre_1950=2495, 1950-89=541, 1990-09=173, 2010+=981)",
+      "threshold": "no single era >70%",
+      "detail": "Consider era-stratified sampling or weighting when pre_1950 or 2010+ exceeds 70%."
+    },
+    {
+      "id": "phase_balance",
+      "category": "coverage_and_balance",
+      "status": "pass",
+      "observed": "endgameShare=20.08% (open=24697, mid=32160, end=16808, trans=10033)",
+      "threshold": "endgame >=10%",
+      "detail": "Endgame representation is crucial for balanced Texel evaluation tuning."
+    },
+    {
+      "id": "player_concentration",
+      "category": "coverage_and_balance",
+      "status": "pass",
+      "observed": "topPlayerShare=12.83%, HHI=0.0296",
+      "threshold": "topPlayerShare <=20%",
+      "detail": "Over-representation of a single player biases style and opening coverage."
+    }
+  ],
+  "methodologyNote": "Explicit rule-based readiness checklist with zero arbitrary composite score. Any blocker prevents proceeding; warnings document real dataset trade-offs that must be managed during future Texel tuning."
+}

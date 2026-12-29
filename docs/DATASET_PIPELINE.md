@@ -198,4 +198,68 @@ Populated end-to-end via `dataset-cli` under `datasets/store/firebrand-historica
 - **Stockfish `19.0.2` Lite WASM Teacher Evaluations:** `1,800` valid depth-10 evaluations (`1,721` non-duplicate + `79` duplicate transpositions flagged, `0` failed, `0` conflicting, `22` mate evaluations: `13` White / `9` Black, `51.9s`); `1,755` retained in strict-isolated export (`45` fell inside `excluded_positions.jsonl`). Overall coverage `2.15%` (still honestly triggers `<5%` sparsity warning).
 - **Licence-Gate & Integrity Verification:** `export --scope distributable_unrestricted` correctly blocked (`exitCode: 1`); `export --scope distributable_attribution_share_alike` succeeded (`CC-BY-SA-4.0`, `LICENSE_ATTRIBUTION.txt` preserving MIT + CC BY-SA 4.0 notices, `SHA256SUMS.txt` verified `11/11`, store shards verified `3/3`).
 
+---
 
+## 11. Teacher Dataset Expansion & Training Readiness (`firebrand-historical-v2`, v2.1.0)
+
+*Snapshot & Reproducibility Note:* An earlier container snapshot rollback omitted or truncated files larger than ~100 MB in `datasets/store/firebrand-historical-v2/2.0.0/` (`games.jsonl` truncated; `positions.jsonl`, `positions_isolated.jsonl`, `positions_train.jsonl` absent) and `datasets/exported/firebrand-historical-v2/`, while all 19 raw source files in `datasets/raw/`, all Stockfish `19.0.2` Lite WASM assets, and the preserved baseline `1,800` d10 `teacher_evaluations.jsonl` remained 100% intact. Version `2.1.0` was deterministically rebuilt from `datasets/raw/` using identical parameters (`--min-ply 10 --strategy endgame_weighted --ply-interval 2 --max-per-game 20 --seed 42`, `historical_era_aware` strict isolation), reproducing `2.0.0` counts exactly (`4,243` parsed, `4,190` accepted, `47` filter-rejected, `5` illegal, `1` malformed, `4,059` canonical game groups, `83,698` extracted positions, `70,525` canonical keys, `81,185` isolated positions: `train 66,977` / `validation 7,126` / `test 7,082`).
+
+### 11.1 New Modular Architecture (Browser/Worker-Safe vs Node-Only)
+
+- **Browser/Worker-safe pure TypeScript modules (zero `node:*` imports):**
+  - `src/chess/dataset/stratifiedSampling.ts`: Defines `TEACHER_EVALUATION_PROFILES` (`preliminary` d10, `standard` d14, `extended` d18), deterministic Mulberry32 `selectMultiStratifiedPositions()` balancing era, `GamePhaseLabel`, event tier, observable feature bucket, material bucket, and side to move with per-game/per-player caps and 4-field canonical FEN deduplication, plus `selectStabilityOverlapSubset()`.
+  - `src/chess/dataset/teacherConsistency.ts`: Cross-depth stability & anomaly checks (`analyzeTeacherConsistency`) comparing `d10→d14`, `d10→d18`, and `d14→d18` using exact `NormalisedWhiteScore` fields (`whiteRelativeCentipawns`, `whiteRelativeMateInMoves`) without ever converting mates to centipawns.
+  - `src/chess/dataset/metadataEnrichment.ts`: Non-destructive enrichment sidecars parsing authoritative prose classical `TimeControl` headers and extracting `WhiteFideId`/`BlackFideId`/`WhiteTitle`/`BlackTitle`, while explicitly rejecting static player-table rating snapshots as per-game Elos.
+  - `src/chess/dataset/trainingExport.ts`: Versioned training-export schema (`schemaVersion: 1`) separating 6 distinct data layers and implementing a 14-check rule-based `evaluateTrainingReadiness()` returning `'ready_for_preliminary_texel' | 'ready_with_caveats' | 'not_ready_blocked'` (zero arbitrary composite magic score).
+- **Node-only module (`src/chess/dataset/node/`):**
+  - `nodeZlibZstdAdapter.ts`: Implements `ZstdStreamDecoderAdapter` via Node `v22.24.0` native `zlib.createZstdDecompress` with hard compressed/decompressed byte limits, expansion-ratio fuse, incremental SHA-256 verification, and `AbortSignal` cancellation.
+
+### 11.2 Multi-Depth Stockfish `19.0.2` Lite WASM Teacher Expansion
+
+Executed across 4 isolated `worker_threads` instances (`scripts/stockfish-shard-worker.mjs`, `scripts/expand-teacher-v2-1.mjs`, combined asset SHA-256 `e10041c34857abfba1cacf25f81b18efee8f41577ef25ee598fcd2d00ab8642e`):
+
+- **Freshly evaluated batches (`11,320/11,320` valid, `0` failed, `0` invalid PVs):**
+  - `d10a`: `6,000` positions at depth `10` (`Hash 16`, `138.5s` wall, max worker RSS `291 MB`).
+  - `d10b`: `4,200` positions at depth `10` (`Hash 16`, `93.8s` wall, max worker RSS `400 MB`).
+  - `d14`: `1,000` positions at depth `14` (`200` d10 overlap + `800` fresh, `Hash 16`, `134.0s` wall, max worker RSS `219 MB`).
+  - `d18`: `120` positions at depth `18` (`120` d10/d14 overlap, `Hash 32`, `93.5s` wall, max worker RSS `215 MB`).
+- **Merged `v2.1.0` teacher store (`13,120` total records = `1,800` preserved baseline d10 + `11,320` new):**
+  - `13,120/13,120` valid, `0` failed, `0` actual-below-requested depth, `0` invalid/empty PVs, `13,120` exact bounds.
+  - `12,938` centipawn records + `182` forced mate records (`102` White mate, `80` Black mate, `0` terminal zero).
+  - `12,718` unique 4-field canonical FENs (`12,539` unique CP + `179` unique mate, `0` overlap; `12,717` unique `canonicalPositionKey` due to 1 en-passant normalisation difference).
+  - Quality batch summary: `13,016` accepted, `25` flagged cross-depth conflicts, `79` flagged duplicate transpositions (all preserved transparently for audit).
+  - Depth node/time stats: `d10` (`12,000`, median `6,908` / mean `9,739.28` nodes, mean `52.38 ms`), `d14` (`1,000`, median `57,185` / mean `78,546.53` nodes, mean `482.54 ms`), `d18` (`120`, median `390,541` / mean `432,560.20` nodes, mean `2,818.28 ms`).
+
+### 11.3 Cross-Depth Stability & Consistency Results
+
+| Pair | Shared | CP / Mate | Mean \|Δcp\| | Median \|Δcp\| | P90 \|Δcp\| | Max \|Δcp\| | Sign Flips (%) | ≥100 cp | Mate Sign Mismatch | Mean Node Growth |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `d10→d14` | `200` | `198 / 2` | `34.68` | `14` | `78` | `385` | `10 (5.05%)` | `16` | `0` | `10.62×` |
+| `d10→d18` | `120` | `119 / 1` | `48.51` | `25` | `102` | `791` | `10 (8.40%)` | `13` | `0` | `79.65×` |
+| `d14→d18` | `120` | `119 / 1` | `33.17` | `13` | `76` | `785` | `5 (4.20%)` | `6` | `0` | `7.88×` |
+
+No `cp↔mate` transitions and no mate-sign mismatches occurred across any overlap pair.
+
+### 11.4 Non-Destructive Historical Metadata Enrichment
+
+- Inspected `4,190` accepted games and emitted `572` sidecar records (`metadata_enrichment.jsonl`):
+  - Recovered `112` authoritative classical prose `TimeControl` headers from `lichess_bc_candidates_2026_open` (`56`) and `lichess_bc_candidates_2026_women` (`56`), transparently flagging `2` Women's headers truncated upstream at `"increment of 30"`. Effective missing `TimeControl` drops from `3,321` (`79.3%`) → `3,209` (`76.6%`).
+  - Extracted `572` verified `WhiteFideId`/`BlackFideId` pairs and `572` `WhiteTitle`/`BlackTitle` game pairs.
+  - Explicitly **rejected** `14` static `Player.rating` snapshots in `world_championship_1886_2008_mit.sql` (no match-date provenance; never substituted for contemporary per-game Elo).
+
+### 11.5 Training Export v1, Split Isolation & Readiness Verdict
+
+- **`training_examples_eligible_cp.jsonl` (33.01 MB, exported in `datasets/exported/firebrand-historical-v2.1.0/`):**
+  - `18,359` eligible CP occurrence rows (`train 15,858`, `validation 1,253`, `test 1,248`; `183` mate occurrence rows excluded from CP target set; `62,643` isolated positions without teacher labels; `0` invalid/conflicting/non-exact excluded).
+  - By phase (occurrence rows): `opening 7,114`, `middlegame 4,888`, `endgame 4,050`, `transitional_uncertain 2,307`.
+  - By era (occurrence rows): `pre_1950 7,672`, `era_1950_1989 3,374`, `era_1990_2009 1,367`, `era_2010_plus 5,946`.
+  - By depth (occurrence rows): `d10 17,141`, `d14 991`, `d18 227`.
+  - **Independent cross-split verification:** **`12,539` unique canonical CP positions** (`train 10,098`, `validation 1,222`, `test 1,219`; `3,997` unique games: `3,349 / 328 / 320`), **`0`** cross-split canonical position overlaps, **`0`** cross-split game overlaps.
+- **Export package integrity:** All `16/16` files in `datasets/exported/firebrand-historical-v2.1.0/SHA256SUMS.txt` verified via `sha256sum -c`.
+- **14-Check Readiness Verdict (`training_readiness_report.json`):** **`ready_with_caveats`** (`0` blockers, `10` passed, `4` warnings: `player_tournament_overlap` [`382` shared players, `158` shared tournaments], `teacher_conflicts` [`25`], `teacher_duplicates` [`79`], `metadata_completeness` [`76.6%` missing Elo, `79.3%` raw / `76.6%` enriched missing `TimeControl`]).
+
+### 11.6 Zstandard Runtime Verification Status (Node vs Browser Worker)
+
+- **Node `v22.24.0` native `zlib.createZstdDecompress` (`nodeZlibZstdAdapter.ts`):** Verified end-to-end against real RFC 8878 `.zst`-compressed PGN streams (parity vs plain PGN, SHA-256 mismatch rejection, `AbortSignal` cancellation, and expansion-ratio fuse enforcement).
+- **Standalone system `zstd` binary (`zstdCliAdapter.ts`):** Not installed in this container (`NO_ZSTD_BINARY`); subprocess CLI path remains unit-verified for safe failure rather than live-invoked against system `zstd`.
+- **Browser Web Worker `.zst` streaming:** Still **deferred behind `ZstdStreamDecoderAdapter`**; no headless browser/Playwright runtime exists in this container to benchmark candidate WASM/TS decoders in live browser Workers.

@@ -1,0 +1,29 @@
+{
+  "config": {
+    "strategy": "endgame_weighted",
+    "plyInterval": 2,
+    "minPly": 1,
+    "maxPositionsPerGame": 20,
+    "maxRepeatsPerPositionInGame": 1,
+    "seed": 42,
+    "sourceDatasetVersion": "2.1.0"
+  },
+  "configDigest": "af50c07c320b16b651c60485",
+  "seed": 42,
+  "sourceDatasetVersion": "2.1.0",
+  "timestamp": "2026-12-29T12:11:54.512Z",
+  "inputGameCount": 133,
+  "candidatePositionsCount": 8902,
+  "acceptedPositionsCount": 2645,
+  "rejectedPositionsCount": 6257,
+  "exclusionReasonCounts": {
+    "SAMPLING_STRIDE_SKIPPED": 6243,
+    "SAMPLING_REPEATED_POSITION_IN_GAME": 14
+  },
+  "samplingPhaseCounts": {
+    "opening": 931,
+    "middlegame": 1100,
+    "endgame": 347,
+    "transitional_uncertain": 267
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "tag": "d14",
+  "depth": 14,
+  "hashMb": 16,
+  "workers": 4,
+  "wallElapsedMs": 133999,
+  "totalEvaluated": 1000,
+  "totalValid": 1000,
+  "totalFailed": 0,
+  "totalSkippedFromCheckpoint": 0,
+  "maxWorkerRssMb": 219,
+  "combinedSha256": "e10041c34857abfba1cacf25f81b18efee8f41577ef25ee598fcd2d00ab8642e",
+  "perWorker": [
+    {
+      "type": "done",
+      "workerId": "d14-w0",
+      "depth": 14,
+      "status": "completed",
+      "evaluated": 250,
+      "validCount": 250,
+      "failedCount": 0,
+      "skippedFromCheckpoint": 0,
+      "elapsedMs": 128328,
+      "combinedSha256": "e10041c34857abfba1cacf25f81b18efee8f41577ef25ee598fcd2d00ab8642e",
+      "rssMb": 219
+    },
+    {
+      "type": "done",
+      "workerId": "d14-w1",
+      "depth": 14,
+      "status": "completed",
+      "evaluated": 250,
+      "validCount": 250,
+      "failedCount": 0,
+      "skippedFromCheckpoint": 0,
+      "elapsedMs": 128786,
+      "combinedSha256": "e10041c34857abfba1cacf25f81b18efee8f41577ef25ee598fcd2d00ab8642e",
+      "rssMb": 195
+    },
+    {
+      "type": "done",
+      "workerId": "d14-w2",
+      "depth": 14,
+      "status": "completed",
+      "evaluated": 250,
+      "validCount": 250,
+      "failedCount": 0,
+      "skippedFromCheckpoint": 0,
+      "elapsedMs": 130479,
+      "combinedSha256": "e10041c34857abfba1cacf25f81b18efee8f41577ef25ee598fcd2d00ab8642e",
+      "rssMb": 174
+    },
+    {
+      "type": "done",
+      "workerId": "d14-w3",
+      "depth": 14,
+      "status": "completed",
+      "evaluated": 250,
+      "validCount": 250,
+      "failedCount": 0,
+      "skippedFromCheckpoint": 0,
+      "elapsedMs": 131819,
+      "combinedSha256": "e10041c34857abfba1cacf25f81b18efee8f41577ef25ee598fcd2d00ab8642e",
+      "rssMb": 152
+    }
+  ]
+}

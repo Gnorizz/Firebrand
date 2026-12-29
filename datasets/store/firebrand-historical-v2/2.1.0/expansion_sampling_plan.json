@@ -1,0 +1,106 @@
+{
+  "createdAt": "2026-12-29T12:12:44.845Z",
+  "baselineDatasetVersion": "2.0.0",
+  "targetDatasetVersion": "2.1.0",
+  "seed": 20261229,
+  "profiles": {
+    "preliminary": {
+      "name": "preliminary",
+      "depth": 10,
+      "hashMb": 16,
+      "clearHashBetweenPositions": true,
+      "description": "Fast breadth-first teacher labelling baseline (depth 10)."
+    },
+    "standard": {
+      "name": "standard",
+      "depth": 14,
+      "hashMb": 16,
+      "clearHashBetweenPositions": true,
+      "description": "Standard deeper teacher profile for higher-precision labels and d10 vs d14 stability checks."
+    },
+    "extended": {
+      "name": "extended",
+      "depth": 18,
+      "hashMb": 32,
+      "clearHashBetweenPositions": true,
+      "description": "Extended depth profile reserved for stability audit samples on this hardware class."
+    }
+  },
+  "d10NewCount": 10200,
+  "d10BatchACount": 6000,
+  "d10BatchBCount": 4200,
+  "d10PlanStats": {
+    "uniqueCanonicalKeysSelected": 10200,
+    "uniqueGamesRepresented": 3037,
+    "uniquePlayersRepresented": 888,
+    "stratumCount": 2069,
+    "maxPositionsFromSingleGame": 6,
+    "maxPositionsFromSinglePlayer": 650,
+    "distributionByEra": {
+      "pre_1950": 3398,
+      "era_2010_plus": 3884,
+      "era_1950_1989": 2046,
+      "era_1990_2009": 872
+    },
+    "distributionByPhase": {
+      "transitional_uncertain": 1715,
+      "middlegame": 4044,
+      "opening": 1218,
+      "endgame": 3223
+    },
+    "distributionBySideToMove": {
+      "b": 5094,
+      "w": 5106
+    },
+    "distributionByFeatureBucket": {
+      "passed_pawns": 2024,
+      "check_or_forced": 1560,
+      "opposite_bishops": 1263,
+      "complex_pawn_structure": 1592,
+      "rook_endgame": 584,
+      "open_files": 1875,
+      "quiet_other": 1126,
+      "pawn_endgame": 176
+    },
+    "distributionByMaterialBucket": {
+      "equal": 2872,
+      "white_slight_plus": 2656,
+      "black_slight_minus": 2503,
+      "white_major_plus": 1083,
+      "black_major_plus": 1086
+    },
+    "distributionByEventTier": {
+      "unclassified": 2227,
+      "world_championship": 3379,
+      "online_rated": 1599,
+      "candidates": 991,
+      "international_tournament": 2004
+    },
+    "distributionByEcoGroup": {
+      "B": 1742,
+      "D": 2395,
+      "C": 3617,
+      "A": 1307,
+      "E": 1137,
+      "unknown": 2
+    }
+  },
+  "d14OverlapCount": 200,
+  "d14FreshCount": 800,
+  "d18OverlapCount": 120,
+  "metadataEnrichmentSummary": {
+    "generatedAt": "2026-12-29T12:12:44.834Z",
+    "totalGamesInspected": 4190,
+    "totalEnrichmentRecords": 572,
+    "recoveredTimeControls": 112,
+    "recoveredTimeControlsWithTruncationCaveat": 2,
+    "verifiedFideIdPairs": 572,
+    "verifiedTitlesGames": 572,
+    "gamesMissingEloBefore": 3209,
+    "gamesMissingEloAfter": 3209,
+    "gamesMissingTimeControlBefore": 3321,
+    "gamesMissingTimeControlAfter": 3209,
+    "rejectedSnapshotRatingsCount": 14,
+    "rejectedSnapshotRatingsPolicy": "Static player-table ratings without match-date provenance are never substituted for per-game WhiteElo/BlackElo."
+  }
+}

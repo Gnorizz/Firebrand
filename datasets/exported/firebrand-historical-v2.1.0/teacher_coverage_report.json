@@ -1,0 +1,99 @@
+{
+  "overallIsolatedPositions": 81185,
+  "overallAllPositions": 83698,
+  "uniqueCanonicalEvaluated": 12718,
+  "byEra": {
+    "pre_1950": {
+      "total": 48393,
+      "evaluated": 7724
+    },
+    "era_1950_1989": {
+      "total": 10440,
+      "evaluated": 3381
+    },
+    "era_1990_2009": {
+      "total": 3285,
+      "evaluated": 1368
+    },
+    "era_2010_plus": {
+      "total": 19067,
+      "evaluated": 6069
+    }
+  },
+  "byPhase": {
+    "opening": {
+      "total": 22293,
+      "evaluated": 7122
+    },
+    "middlegame": {
+      "total": 32056,
+      "evaluated": 4999
+    },
+    "endgame": {
+      "total": 16808,
+      "evaluated": 4073
+    },
+    "transitional_uncertain": {
+      "total": 10028,
+      "evaluated": 2348
+    }
+  },
+  "bySideToMove": {
+    "b": {
+      "total": 41783,
+      "evaluated": 10902
+    },
+    "w": {
+      "total": 39402,
+      "evaluated": 7640
+    }
+  },
+  "byEcoGroup": {
+    "D": {
+      "total": 23666,
+      "evaluated": 4655
+    },
+    "C": {
+      "total": 29780,
+      "evaluated": 7002
+    },
+    "A": {
+      "total": 9725,
+      "evaluated": 2062
+    },
+    "E": {
+      "total": 7570,
+      "evaluated": 1965
+    },
+    "B": {
+      "total": 10426,
+      "evaluated": 2855
+    },
+    "other": {
+      "total": 18,
+      "evaluated": 3
+    }
+  },
+  "byEventTier": {
+    "world_championship": {
+      "total": 19556,
+      "evaluated": 5751
+    },
+    "unclassified": {
+      "total": 40186,
+      "evaluated": 5686
+    },
+    "international_tournament": {
+      "total": 9949,
+      "evaluated": 2979
+    },
+    "candidates": {
+      "total": 3567,
+      "evaluated": 1649
+    },
+    "online_rated": {
+      "total": 7927,
+      "evaluated": 2477
+    }
+  }
+}
