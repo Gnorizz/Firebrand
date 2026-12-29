@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "datasetId": "firebrand-historical-v2",
+  "datasetVersion": "2.0.0",
+  "totalRecords": 1800,
+  "validCount": 1800,
+  "failedCount": 0,
+  "scorePerspectiveNote": "rawScore preserves exact engine perspective (side_to_move or white) and bound; whiteScore is normalized to White-relative centipawns or exact mate-in-N without mate-to-cp conversion.",
+  "engines": [
+    {
+      "engineId": "stockfish-19-lite-wasm",
+      "engineName": "Stockfish 19 Lite WASM",
+      "engineAuthor": "the Stockfish developers (see AUTHORS file)",
+      "engineVersion": "19.0.2",
+      "engineFamily": "stockfish",
+      "binaryOrAssetSha256": "e10041c34857abfba1cacf25f81b18efee8f41577ef25ee598fcd2d00ab8642e",
+      "configuredOptions": {
+        "Hash": 16
+      },
+      "declaredOptionsCount": 13
+    }
+  ]
+}

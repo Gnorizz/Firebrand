@@ -1,0 +1,23 @@
+{
+  "statusCounts": {
+    "accepted": 1721,
+    "excluded_low_depth": 0,
+    "excluded_low_nodes": 0,
+    "excluded_stale_age": 0,
+    "excluded_mate_policy": 0,
+    "excluded_extreme_score": 0,
+    "excluded_incomplete_pv": 0,
+    "rejected_invalid_pv": 0,
+    "rejected_invalid_evaluation": 0,
+    "flagged_conflicting_teacher": 0,
+    "flagged_duplicate_evaluation": 79
+  },
+  "totalRecords": 1800,
+  "validTotal": 1800,
+  "failedTotal": 0,
+  "uniquePositionsWithValidEval": 1800,
+  "depthHistogram": {
+    "10": 1800
+  },
+  "mateEvaluations": 22
+}

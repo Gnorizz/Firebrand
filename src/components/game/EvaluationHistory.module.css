@@ -1,0 +1,98 @@
+.wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.title {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+
+.caption {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.emptyText {
+  font-size: 11.5px;
+  color: var(--text-muted);
+  line-height: 1.45;
+  margin: 0;
+}
+
+.chartSvg {
+  width: 100%;
+  height: 76px;
+  display: block;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-input);
+  overflow: hidden;
+}
+
+.whiteBand {
+  fill: rgba(221, 227, 236, 0.07);
+}
+
+.blackBand {
+  fill: rgba(10, 12, 16, 0.28);
+}
+
+.zeroLine {
+  stroke: var(--border-default);
+  stroke-width: 1;
+  stroke-dasharray: 2 2;
+}
+
+.areaFill {
+  fill: rgba(217, 119, 54, 0.12);
+}
+
+.evalLine {
+  fill: none;
+  stroke: var(--text-secondary);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.currentGuide {
+  stroke: var(--accent-primary-border);
+  stroke-width: 1;
+}
+
+.cpPoint {
+  fill: var(--text-primary);
+  stroke: var(--bg-input);
+  stroke-width: 1.2;
+}
+
+.matePoint {
+  fill: var(--accent-primary);
+  stroke: var(--bg-input);
+  stroke-width: 1;
+}
+
+.pointActive {
+  fill: var(--accent-primary-hover);
+  stroke: #ffffff;
+  stroke-width: 1.2;
+}
+
+.pointInteractive {
+  cursor: pointer;
+}

@@ -1,0 +1,49 @@
+[
+  {
+    "format": "jsonl",
+    "lossless": true,
+    "lostFields": [
+      "rawPgn"
+    ],
+    "note": "Lossless JSONL export of structured game records (rawPgn omitted for compactness; rawPgnExcerpt preserved)."
+  },
+  {
+    "format": "pgn",
+    "lossless": false,
+    "lostFields": [
+      "canonicalMoveLineSha256",
+      "sourceRecordSha256",
+      "validationDiagnostics",
+      "teacherEvaluations",
+      "splitAssignments"
+    ],
+    "note": "PGN preserves headers, canonical SAN moves, and original PGN comments, but omits internal validation digests, split assignments, and separate teacher evaluation payloads."
+  },
+  {
+    "format": "csv",
+    "lossless": false,
+    "lostFields": [
+      "phaseEvidence",
+      "attributionNotice",
+      "teacherRawScore",
+      "teacherScoreBound",
+      "fullTeacherPvUci",
+      "multipleTeacherEvaluationsPerPosition"
+    ],
+    "note": "Flat tabular CSV selects at most one deepest valid teacher evaluation per position and omits structured phaseEvidence and full PV arrays."
+  },
+  {
+    "format": "epd",
+    "lossless": false,
+    "lostFields": [
+      "halfmoveClock",
+      "fullmoveNumber",
+      "gameProvenanceMetadata",
+      "licenceMetadata",
+      "phaseEvidence",
+      "multiMovePvLines",
+      "conflictingTeacherRecords"
+    ],
+    "note": "EPD 4-field FEN + opcodes omits move counters, full PGN/licence provenance, and multi-move PVs (retains side-to-move ce/dm, best move bm, depth acd, and position id)."
+  }
+]

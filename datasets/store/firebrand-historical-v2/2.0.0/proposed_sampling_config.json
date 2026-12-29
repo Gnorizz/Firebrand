@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "sourceDatasetId": "firebrand-historical-v2",
+  "sourceDatasetVersion": "2.0.0",
+  "nonDestructive": true,
+  "applied": false,
+  "targets": {
+    "targetPeriodShares": {
+      "pre_1950": 0.25,
+      "era_1950_1989": 0.25,
+      "era_1990_2009": 0.25,
+      "era_2010_plus": 0.25
+    },
+    "targetPhaseShares": {
+      "opening": 0.3,
+      "middlegame": 0.4,
+      "endgame": 0.25,
+      "transitional_uncertain": 0.05
+    },
+    "maxGamesPerPlayer": 200
+  },
+  "eraMultipliers": {
+    "pre_1950": 0.4198,
+    "era_1950_1989": 1.9362,
+    "era_1990_2009": 4,
+    "era_2010_plus": 1.0678,
+    "unknown": 1
+  },
+  "timeControlMultipliers": {
+    "classical": 1,
+    "rapid": 1,
+    "blitz": 1,
+    "bullet": 1,
+    "correspondence": 1,
+    "unknown": 1
+  },
+  "phaseMultipliers": {
+    "opening": 1.0167,
+    "middlegame": 1.041,
+    "endgame": 1.2449,
+    "transitional_uncertain": 0.4171
+  },
+  "cappedPlayers": [
+    "Marshall, Frank James",
+    "Capablanca, Jose Raul",
+    "Staunton, Howard",
+    "Morphy, Paul",
+    "Alekhine, Alexander"
+  ],
+  "cappedEcoFamilies": [],
+  "estimatedResultingPositions": 83697,
+  "estimatedRetentionRatio": 1,
+  "explanations": [
+    "Capping 5 over-represented player(s) at 200 game(s) each to lower player HHI (0.0296).",
+    "Sampling proposal is strictly non-destructive: source games, positions, and teacher evaluations remain unaltered until explicitly exported with this config."
+  ],
+  "warnings": [
+    "Multiplier for historical era \"era_1990_2009\" clamped from 6.05x to 4.00x to limit heavy duplicate memorisation."
+  ]
+}

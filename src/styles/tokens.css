@@ -1,0 +1,99 @@
+:root {
+  /* Core Studio Surfaces (Cool deep charcoal / slate) */
+  --bg-canvas: #0e1014;
+  --bg-sidebar: #13161c;
+  --bg-surface: #171b22;
+  --bg-elevated: #1e232c;
+  --bg-hover: #252b36;
+  --bg-active: #2b3240;
+  --bg-input: #11141a;
+
+  /* Hairline Borders */
+  --border-subtle: #232833;
+  --border-default: #2d3442;
+  --border-strong: #3e4759;
+
+  /* Typography */
+  --text-primary: #e8ecf2;
+  --text-secondary: #a2adbd;
+  --text-muted: #788496;
+  --text-inverse: #0e1014;
+
+  /* Restrained Brand Accent (Ember / Copper) */
+  --accent-primary: #d97736;
+  --accent-primary-hover: #e48748;
+  --accent-primary-muted: rgba(217, 119, 54, 0.14);
+  --accent-primary-border: rgba(217, 119, 54, 0.4);
+
+  /* Semantic Feedback */
+  --color-check: #e05252;
+  --color-check-bg: rgba(224, 82, 82, 0.22);
+  --color-check-text: #f38888;
+  --color-success: #4ea87b;
+  --color-success-bg: rgba(78, 168, 123, 0.14);
+  --color-warning: #d8a24a;
+  --color-warning-bg: rgba(216, 162, 74, 0.14);
+
+  /* Chessboard Theme Tokens — default Slate */
+  --sq-light: #cdd4de;
+  --sq-dark: #5e6b7c;
+  --sq-light-coord: #485363;
+  --sq-dark-coord: #dce2ea;
+  --sq-selected: rgba(217, 119, 54, 0.56);
+  --sq-last-move-light: #d7c99f;
+  --sq-last-move-dark: #8c845d;
+  --sq-legal-dot: rgba(18, 22, 28, 0.34);
+  --sq-legal-ring: rgba(18, 22, 28, 0.38);
+  --sq-check-glow: radial-gradient(circle, rgba(235, 64, 64, 0.92) 0%, rgba(201, 42, 42, 0.65) 48%, rgba(201, 42, 42, 0) 74%);
+
+  /* Fonts */
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Radii */
+  --radius-xs: 3px;
+  --radius-sm: 5px;
+  --radius-md: 8px;
+  --radius-lg: 10px;
+
+  /* Motion */
+  --ease-settle: cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-fast: 120ms;
+  --duration-base: 180ms;
+
+  /* Layout */
+  --sidebar-width: 224px;
+  --right-panel-width: 344px;
+  --mobile-header-height: 56px;
+
+  /* Elevation */
+  --shadow-board: 0 18px 42px rgba(0, 0, 0, 0.45), 0 0 0 1px var(--border-subtle);
+  --shadow-modal: 0 24px 64px rgba(0, 0, 0, 0.65), 0 0 0 1px var(--border-default);
+}
+
+[data-board-theme='slate'] {
+  --sq-light: #cdd4de;
+  --sq-dark: #5e6b7c;
+  --sq-light-coord: #485363;
+  --sq-dark-coord: #dce2ea;
+  --sq-last-move-light: #dfd2a8;
+  --sq-last-move-dark: #8c845d;
+}
+
+[data-board-theme='walnut'] {
+  --sq-light: #dfcfb5;
+  --sq-dark: #8f6b4b;
+  --sq-light-coord: #6e5036;
+  --sq-dark-coord: #f0e4cf;
+  --sq-last-move-light: #e5db95;
+  --sq-last-move-dark: #a58f48;
+}
+
+[data-board-theme='forest'] {
+  --sq-light: #e3e5d3;
+  --sq-dark: #637f57;
+  --sq-light-coord: #4d6643;
+  --sq-dark-coord: #eef0e4;
+  --sq-last-move-light: #e3dd8a;
+  --sq-last-move-dark: #8fa34b;
+}

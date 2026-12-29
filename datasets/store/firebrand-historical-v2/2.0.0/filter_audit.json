@@ -1,0 +1,24 @@
+{
+  "config": {
+    "ratingMissingPolicy": "include",
+    "minPlyCount": 10,
+    "allowIncompleteGames": false,
+    "duplicateMode": "keep_all"
+  },
+  "sourceDatasetVersion": "2.0.0",
+  "timestamp": "2026-12-29T11:09:41.670Z",
+  "inputRecordCount": 150,
+  "acceptedRecordCount": 133,
+  "rejectedRecordCount": 17,
+  "exclusionReasonCounts": {
+    "FILTER_INCOMPLETE_GAME": 10,
+    "FILTER_MIN_PLY_COUNT": 17
+  },
+  "duplicateCounts": {
+    "unique": 142,
+    "exact_pgn_duplicate": 0,
+    "identical_moves_different_metadata": 8,
+    "identical_moves_reversed_players": 0,
+    "near_duplicate_similar_game": 0
+  }
+}
